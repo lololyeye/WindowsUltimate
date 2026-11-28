@@ -13,12 +13,13 @@ public sealed record StressTile(string Label, string Value, string Caption, stri
 public sealed record StressFanRow(string Name, string Rpm, string Peak);
 public sealed record StressAdviceRow(string Severity, string Glyph, string Title, string Detail);
 public sealed record StressStatRow(string Label, string Value);
+public sealed record StressSensorItem(string Name, string Value, string Severity);
+public sealed record StressSensorGroup(string Hardware, IReadOnlyList<StressSensorItem> Items);
 public sealed record StressHistoryRow(string When, string Grade, string Severity, string Details);
 
 /// <summary>CPU stress test page: live gauges and charts during the run, then a verdict with concrete advice.</summary>
 public sealed class StressViewModel : PageViewModel
 {
-    private const string LhmUrl = "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases";
     private readonly List<double> _temp = [], _freq = [], _work = [];
     private CancellationTokenSource? _cts;
     private StressOptions _options = new();
@@ -28,13 +29,22 @@ public sealed class StressViewModel : PageViewModel
     private double _progress, _gauge, _gaugeMax = 105, _freqMax = 5000;
     private string _gaugeText = "—", _gaugeUnit = "", _gaugeLabel = "", _gaugeSeverity = "info";
     private SensorSource _source;
+    private HardwareSensorState _hwState = HardwareSensorState.Starting;
+    private string _sensorExplain = "";
+    private System.Windows.Threading.DispatcherTimer? _sensorTimer;
+    private bool _reading;
     private StressVerdict? _verdict;
 
     public StressViewModel()
     {
         StartCommand = new AsyncCommand(StartAsync, () => !_running);
         StopCommand = new RelayCommand(() => _cts?.Cancel(), () => _running);
-        OpenLhmCommand = new RelayCommand(() => ProcessRunner.ShellOpen(LhmUrl));
+        OpenPawnIoCommand = new RelayCommand(() => ProcessRunner.ShellOpen(HardwareSensors.PawnIoUrl));
+        RestartAdminCommand = new RelayCommand(() =>
+        {
+            if (Elevation.RestartElevated()) System.Windows.Application.Current.Shutdown();
+            else Notifier.Warning(Loc.Get("ElevationCancelled"));
+        }, () => !_running);
         RecheckCommand = new AsyncCommand(CheckSensorsAsync, () => !_running);
         ClearHistoryCommand = new RelayCommand(() =>
         {
@@ -75,6 +85,11 @@ public sealed class StressViewModel : PageViewModel
     public bool HasTemperature => _source != SensorSource.None;
     public bool NoTemperature => _source == SensorSource.None && _sensorsChecked;
     public string SensorStatus { get => _sensorStatus; private set => Set(ref _sensorStatus, value); }
+    public string SensorExplain { get => _sensorExplain; private set => Set(ref _sensorExplain, value); }
+    public bool NeedsPawnIo => NoTemperature && _hwState == HardwareSensorState.NeedsPawnIo;
+    public bool NeedsAdmin => NoTemperature && _hwState == HardwareSensorState.NeedsAdmin;
+    public bool HasBuiltIn => _source == SensorSource.BuiltIn;
+    public ObservableCollection<StressSensorGroup> AllSensors { get; } = [];
 
     public bool HasResult { get => _hasResult; private set => Set(ref _hasResult, value); }
     public string Headline => _verdict?.Headline ?? "";
@@ -94,7 +109,8 @@ public sealed class StressViewModel : PageViewModel
 
     public ICommand StartCommand { get; }
     public ICommand StopCommand { get; }
-    public ICommand OpenLhmCommand { get; }
+    public ICommand OpenPawnIoCommand { get; }
+    public ICommand RestartAdminCommand { get; }
     public ICommand RecheckCommand { get; }
     public ICommand ClearHistoryCommand { get; }
 
@@ -103,21 +119,76 @@ public sealed class StressViewModel : PageViewModel
     protected override async Task LoadAsync()
     {
         LoadHistory();
+        await AppServices.SensorsTask;
         await CheckSensorsAsync();
     }
 
+    public override void OnActivated()
+    {
+        _sensorTimer ??= new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+        _sensorTimer.Tick -= OnSensorTick;
+        _sensorTimer.Tick += OnSensorTick;
+        _sensorTimer.Start();
+    }
+
+    public override void OnDeactivated() => _sensorTimer?.Stop();
+
+    private async void OnSensorTick(object? sender, EventArgs e)
+    {
+        if (HardwareSensors.Ready is not { } hw || _reading) return;
+        _reading = true;
+        try { await RefreshAllSensorsAsync(hw); }
+        finally { _reading = false; }
+    }
+
+    private async Task RefreshAllSensorsAsync(HardwareSensors hw)
+    {
+        var all = await Task.Run(() => { hw.Read(); return hw.All; });
+        string[] kinds = ["Temperature", "Fan", "Control", "Power", "Voltage", "Clock"];
+        var groups = all.Where(v => kinds.Contains(v.Kind))
+            .GroupBy(v => v.Hardware)
+            .Select(g => new StressSensorGroup(g.Key, g.OrderBy(v => Array.IndexOf(kinds, v.Kind)).ThenBy(v => v.Name)
+                .Select(v => new StressSensorItem(v.Name, Format(v), v.Kind switch { "Temperature" => v.Value >= 90 ? "bad" : v.Value >= 80 ? "warn" : "good", _ => "" }))
+                .ToList()))
+            .ToList();
+        AllSensors.Clear();
+        foreach (var g in groups) AllSensors.Add(g);
+    }
+
+    private static string Format(SensorValue v) => v.Unit switch
+    {
+        "V" => $"{v.Value:0.000} V",
+        "MHz" => $"{v.Value:0} MHz",
+        "RPM" => $"{v.Value:0} RPM",
+        "°C" => $"{v.Value:0.0} °C",
+        _ => $"{v.Value:0.#} {v.Unit}",
+    };
+
     private async Task CheckSensorsAsync()
     {
+        // Recheck: PawnIO may have been installed since the app started.
+        if (HardwareSensors.CurrentState != HardwareSensorState.Ready) await HardwareSensors.StartAsync();
+        _hwState = HardwareSensors.CurrentState;
         _source = await Task.Run(() => { using var s = new ThermalSensors(); return s.Source; });
         _sensorsChecked = true;
         SensorStatus = _source switch
         {
+            SensorSource.BuiltIn => string.Format(Loc.Get("Stress_SensorBuiltIn"), HardwareSensors.Ready?.PawnIoVersion ?? "?"),
             SensorSource.LibreHardwareMonitor => Loc.Get("Stress_SensorLhm"),
             SensorSource.OpenHardwareMonitor => Loc.Get("Stress_SensorOhm"),
             SensorSource.AcpiThermalZone => Loc.Get("Stress_SensorAcpi"),
+            _ when _hwState == HardwareSensorState.NeedsAdmin => Loc.Get("Stress_SensorNeedsAdmin"),
             _ => Loc.Get("Stress_SensorNone"),
         };
-        OnPropertiesChanged(nameof(HasTemperature), nameof(NoTemperature));
+        SensorExplain = _hwState switch
+        {
+            HardwareSensorState.NeedsPawnIo => Loc.Get("Stress_ExplainPawnIo"),
+            HardwareSensorState.NeedsAdmin => Loc.Get("Stress_ExplainAdmin"),
+            HardwareSensorState.Failed => string.Format(Loc.Get("Stress_ExplainFailed"), HardwareSensors.LastError),
+            _ => Loc.Get("Stress_SensorExplain"),
+        };
+        OnPropertiesChanged(nameof(HasTemperature), nameof(NoTemperature), nameof(NeedsPawnIo), nameof(NeedsAdmin), nameof(HasBuiltIn));
+        if (HardwareSensors.Ready is { } hw) await RefreshAllSensorsAsync(hw);
         if (!IsRunning) ResetGauge();
     }
 

@@ -71,12 +71,15 @@
                 <DockPanel>
                     <TextBlock DockPanel.Dock="Left" Style="{StaticResource Icon}" Text="&#xE946;" FontSize="18" Foreground="{StaticResource B.Info}" Margin="0,2,14,0" VerticalAlignment="Top" />
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0">
-                        <Button Content="{l:T Stress_GetLhm}" Command="{Binding OpenLhmCommand}" Padding="14,8" />
+                        <Button Content="{l:T Stress_GetPawnIo}" Command="{Binding OpenPawnIoCommand}" Style="{StaticResource Btn.Primary}" Padding="14,8"
+                                Visibility="{Binding NeedsPawnIo, Converter={StaticResource Vis}}" />
+                        <Button Content="{l:T Stress_RestartAdmin}" Command="{Binding RestartAdminCommand}" Style="{StaticResource Btn.Primary}" Padding="14,8"
+                                Visibility="{Binding NeedsAdmin, Converter={StaticResource Vis}}" />
                         <Button Content="{l:T Stress_Recheck}" Command="{Binding RecheckCommand}" Style="{StaticResource Btn.Ghost}" Padding="14,8" Margin="8,0,0,0" />
                     </StackPanel>
                     <StackPanel>
                         <TextBlock Text="{Binding SensorStatus}" Style="{StaticResource Text.Body}" FontWeight="SemiBold" TextWrapping="Wrap" />
-                        <TextBlock Text="{l:T Stress_SensorExplain}" Style="{StaticResource Text.Secondary}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0" />
+                        <TextBlock Text="{Binding SensorExplain}" Style="{StaticResource Text.Secondary}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0" />
                     </StackPanel>
                 </DockPanel>
             </Border>
@@ -156,6 +159,49 @@
                                         <TextBlock Text="{Binding Peak}" Style="{StaticResource Text.Caption}" FontWeight="Normal" />
                                     </StackPanel>
                                 </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- ── All sensors (built-in reader) ── -->
+            <Border Style="{StaticResource Card}" Margin="0,16,0,0" Visibility="{Binding AllSensors.Count, Converter={StaticResource Vis}}">
+                <StackPanel>
+                    <TextBlock Text="{l:T Stress_AllSensors}" Style="{StaticResource Text.Section}" />
+                    <TextBlock Text="{l:T Stress_AllSensorsExplain}" Style="{StaticResource Text.Caption}" FontWeight="Normal" TextWrapping="Wrap" Margin="0,2,0,6" />
+                    <ItemsControl ItemsSource="{Binding AllSensors}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,8,0,0">
+                                    <TextBlock Text="{Binding Hardware}" Style="{StaticResource Text.Body}" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                    <ItemsControl ItemsSource="{Binding Items}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><UniformGrid Columns="4" /></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Style="{StaticResource Well}" Margin="0,0,8,8" Padding="12,8">
+                                                    <DockPanel>
+                                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Value}" FontSize="12" Margin="8,0,0,0">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="TextBlock" BasedOn="{StaticResource Text.Mono}">
+                                                                    <Setter Property="Foreground" Value="{Binding Severity, Converter={StaticResource SevBrush}}" />
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding Severity}" Value="">
+                                                                            <Setter Property="Foreground" Value="{StaticResource B.Text}" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
+                                                        <TextBlock Text="{Binding Name}" Style="{StaticResource Text.Caption}" FontWeight="Normal" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                                    </DockPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>

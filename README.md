@@ -82,6 +82,7 @@ The sidebar has seven sections: **Overview**, **Windows Optimization**, **Networ
 | 🧩 **Services** *(Advanced)* | All Windows services with a plain explanation, start type, state and memory. Only a few cataloged optional services can be changed, to a documented value; essential, security, third-party and unknown services are read-only. |
 | 🛡️ **Security Center** | Microsoft Defender status, quick/full/offline scans, signature updates and detections. A read-only check of startup entries, tasks, services, sign-in hijack points, WMI subscriptions, running programs, high-risk folders, browser extensions, policies and shortcuts, hosts file, proxy and Defender exclusions. Each finding shows severity, confidence, method and evidence; remedies (reversible quarantine, disable entry, restore default) always ask first. Not an antivirus, and it says so. |
 | 📈 **Live monitor** | CPU, GPU, RAM, disk, network, temperatures, top processes. Sampling only runs while the page is visible, at the interval you set. |
+| 🔥 **Stress test** | Loads every CPU thread with a verified AVX workload for 1 to 20 minutes and records clock speed, throttling, throughput, calculation errors and WHEA events, plus CPU temperature, power, voltages and every fan's RPM when the sensors are readable. Stops at a chosen temperature or at the first wrong result, then gives a verdict and concrete advice (thermal paste, cooler, airflow, fan curve, BIOS settings), with a history to compare runs. |
 | ⚖️ **Before / After** | A synthetic benchmark (idle CPU, single and multi-core CPU, memory bandwidth, disk, thread wake latency) with noise thresholds, history and comparison. |
 | 🎮 **Gaming** | Driver age, refresh rate vs. max, Game Mode, HAGS, background recording, dual-channel, XMP, overlay detection, and profiles (Smart, Competitive, Balanced, Max stability, Normal desktop) with "restore previous". |
 | ⚡ **Responsiveness** | Measured causes of lag, a symptom → cause guide, evidence-based settings, and the common myths explained. |
@@ -146,7 +147,7 @@ It finds what is actually holding the PC back (background load, outdated drivers
 <details>
 <summary><b>The CPU temperature looks wrong or is missing</b></summary>
 
-It is the ACPI thermal zone reported by the firmware. On many desktops that is not the core temperature, or it isn't reported at all. GPU temperature comes from NVML, so it is shown on NVIDIA cards only.
+On most desktops the CPU temperature and fan speeds can only be read through a kernel driver. Windows Ultimate never installs one by itself. If you install the signed [PawnIO](https://pawnio.eu/) driver from its official site and run Windows Ultimate as administrator, the built-in sensors (LibreHardwareMonitorLib) read the real CPU temperature, power, voltages and every fan. Otherwise the app falls back to the ACPI thermal zone reported by the firmware, which on many desktops is not the core temperature or isn't reported at all. GPU temperature comes from NVML, so it is shown on NVIDIA cards only.
 </details>
 
 <details>
@@ -246,6 +247,7 @@ At startup (Release builds only, if *Settings → Check for updates at startup* 
 
 - **.NET 10** and **WPF**, with `System.Management`, `System.Diagnostics.EventLog` and `System.ServiceProcess.ServiceController`.
 - **NVML** (NVIDIA) for GPU temperature, when it is available.
+- **LibreHardwareMonitorLib** (MPL-2.0) for CPU temperature, power, voltages and fans, through the **PawnIO** driver when you have installed it.
 - **xUnit** for the tests, **Inno Setup 6** for the installer, **Astro** for the website.
 
 Their licences are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

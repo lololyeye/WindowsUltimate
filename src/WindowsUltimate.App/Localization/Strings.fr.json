@@ -751,8 +751,7 @@
   "Stress_SensorOhm": "Capteurs : OpenHardwareMonitor détecté — température et ventilateurs lus en direct.",
   "Stress_SensorAcpi": "Capteurs : zone thermique ACPI (approximative ; vitesse des ventilateurs indisponible).",
   "Stress_SensorNone": "La température du processeur et la vitesse des ventilateurs ne sont pas lisibles sur ce PC",
-  "Stress_SensorExplain": "Sur la plupart des PC fixes, Windows n’a pas d’accès intégré à ces capteurs : il faut un pilote noyau, que Windows Ultimate n’installe pas. Le test mesure quand même la fréquence, le bridage et la stabilité. Pour les températures et les tr/min, lancez LibreHardwareMonitor (gratuit, open source) en administrateur, laissez-le ouvert, puis cliquez sur Revérifier.",
-  "Stress_GetLhm": "LibreHardwareMonitor (GitHub)",
+  "Stress_SensorExplain": "Ce processeur ou cette carte mère n’expose aucun capteur de température lisible. Le test mesure quand même la fréquence, le bridage et la stabilité.",
   "Stress_Recheck": "Revérifier",
   "Stress_ConfirmMsg": "Votre processeur va tourner à 100 % sur tous les cœurs pendant {0} min. Le PC reste utilisable mais plus lent et les ventilateurs vont souffler fort. La charge s’arrête à {1} °C ou à la première erreur de calcul.",
   "Stress_Confirm1": "Enregistrez votre travail et fermez jeux et applications lourdes pour une mesure propre.",
@@ -781,5 +780,14 @@
   "Stress_HistoryExplain": "Comparez avant et après un nettoyage, une nouvelle pâte thermique ou un nouveau ventirad.",
   "Stress_ClearHistory": "Effacer l’historique",
   "Stress_ClearHistoryMsg": "Supprimer tous les résultats de test de stress enregistrés ?",
-  "Stress_Safety": "Sécurité : les threads de calcul tournent en priorité inférieure à la normale, la charge s’arrête à la limite de température ou au premier résultat faux, et les processeurs modernes ralentissent d’eux-mêmes avant tout dommage. Un test de stress est plus dur que les jeux : des valeurs élevées mais stables ne sont pas un défaut."
+  "Stress_Safety": "Sécurité : les threads de calcul tournent en priorité inférieure à la normale, la charge s’arrête à la limite de température ou au premier résultat faux, et les processeurs modernes ralentissent d’eux-mêmes avant tout dommage. Un test de stress est plus dur que les jeux : des valeurs élevées mais stables ne sont pas un défaut.",
+  "Stress_SensorBuiltIn": "Capteurs : lecteur intégré (PawnIO {0}) — température, consommation, tensions et chaque ventilateur lus en direct.",
+  "Stress_ExplainPawnIo": "La température du processeur et la vitesse des ventilateurs se trouvent dans les registres du processeur et la puce de surveillance de la carte mère, que seul un pilote noyau peut lire. Windows Ultimate les lit avec PawnIO, un pilote signé qui n’exécute que de petits modules audités (contrairement à l’ancien pilote WinRing0 signalé par Windows Defender). Installez-le vous-même depuis son site officiel (choisissez l’édition officielle signée), puis cliquez sur Revérifier.",
+  "Stress_ExplainAdmin": "PawnIO est installé. La lecture des capteurs demande les droits administrateur : relancez Windows Ultimate en administrateur pour voir la température, la consommation et chaque ventilateur.",
+  "Stress_ExplainFailed": "Les capteurs intégrés n’ont pas pu être ouverts : {0}. Le test mesure quand même la fréquence, le bridage et la stabilité.",
+  "Stress_GetPawnIo": "Obtenir PawnIO (site officiel)",
+  "Stress_RestartAdmin": "Relancer en administrateur",
+  "Stress_AllSensors": "Tous les capteurs",
+  "Stress_AllSensorsExplain": "Valeurs en direct du processeur et de la carte mère, rafraîchies toutes les 2 secondes. Les connecteurs de ventilateur qui n’ont jamais signalé de vitesse sont masqués.",
+  "Stress_SensorNeedsAdmin": "Température et ventilateurs disponibles en mode administrateur"
 }

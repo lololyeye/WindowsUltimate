@@ -78,10 +78,10 @@ public static class StressAnalyzer
         else
         {
             Add(AdviceLevel.Info, L.T("CPU temperature could not be read"),
-                L.T("On most desktop PCs Windows has no built-in way to read the CPU temperature or fan speeds: the sensors are only reachable through " +
-                    "a kernel driver, which Windows Ultimate deliberately does not install. The verdict is therefore based on clock speed, " +
-                    "throttling flags, throughput and calculation errors. For temperatures and fan speeds, run LibreHardwareMonitor (free, open source) " +
-                    "in the background during the test: Windows Ultimate reads it automatically."));
+                L.T("On most desktop PCs the CPU temperature and fan speeds are only reachable through a kernel driver, which Windows Ultimate never " +
+                    "installs by itself. The verdict is therefore based on clock speed, throttling flags, throughput and calculation errors. " +
+                    "To get temperatures and fan speeds, install the signed PawnIO driver from its official site and run Windows Ultimate as administrator: " +
+                    "the built-in sensors then read everything automatically."));
         }
 
         // 3. Frequency and throttling
@@ -114,7 +114,9 @@ public static class StressAnalyzer
             var hot = r.PeakTemp is >= 80;
             foreach (var (name, idleRpm, maxRpm) in r.FanSummary())
             {
-                if (maxRpm == 0 && (name.Contains("CPU", StringComparison.OrdinalIgnoreCase) || name.Contains("#1")))
+                // Headers that never reported a speed are hidden upstream; a fan at 0 under load either stopped
+                // (it spun at rest) or is the CPU fan.
+                if (maxRpm == 0 && (idleRpm > 0 || name.Contains("CPU", StringComparison.OrdinalIgnoreCase)))
                     Add(AdviceLevel.Critical, L.F("Fan \"{0}\" did not spin", name),
                         L.T("It reported 0 RPM under load. Check that it is plugged into the right header, that nothing blocks it, and that it is not set to stop in the BIOS. " +
                             "A dead CPU fan must be replaced before using the PC under load."));

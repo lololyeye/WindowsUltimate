@@ -168,9 +168,10 @@ public sealed partial class PerformanceMonitor : IDisposable
         }
 
         // ACPI thermal zones are what Windows exposes without a kernel driver. Values are reported in tenths of Kelvin.
-        double? cpuTemp = null;
+        // Built-in sensors (PawnIO + administrator) when available, otherwise ACPI thermal zones.
+        double? cpuTemp = Benchmark.HardwareSensors.Ready?.Read().CpuTempC;
         var zones = _pdh.Array(Thermal).Where(z => z.Value > 2000).ToList();
-        if (zones.Count > 0) cpuTemp = Math.Round(zones.Max(z => z.Value) / 10.0 - 273.15, 1);
+        if (cpuTemp is null && zones.Count > 0) cpuTemp =Math.Round(zones.Max(z => z.Value) / 10.0 - 273.15, 1);
 
         var idlePct = _pdh.Value(DiskIdle);
         double? diskActive = idlePct is null ? null : Math.Clamp(100 - idlePct.Value, 0, 100);

@@ -751,8 +751,7 @@
   "Stress_SensorOhm": "Sensors: OpenHardwareMonitor detected — temperature and fans are read live.",
   "Stress_SensorAcpi": "Sensors: ACPI thermal zone (approximate; fan speeds not available).",
   "Stress_SensorNone": "CPU temperature and fan speeds are not readable on this PC",
-  "Stress_SensorExplain": "Windows has no built-in access to these sensors on most desktops: they need a kernel driver, which Windows Ultimate does not install. The test still measures clock speed, throttling and stability. For temperatures and RPM, run LibreHardwareMonitor (free, open source) as administrator with “Remote web server” off and keep it open, then press Check again.",
-  "Stress_GetLhm": "LibreHardwareMonitor (GitHub)",
+  "Stress_SensorExplain": "This CPU or motherboard exposes no readable temperature sensor. The test still measures clock speed, throttling and stability.",
   "Stress_Recheck": "Check again",
   "Stress_ConfirmMsg": "Your CPU will run at 100 % on every core for {0} min. The PC stays usable but slower and the fans will get loud. The load stops at {1} °C or at the first calculation error.",
   "Stress_Confirm1": "Save your work and close games or heavy applications for a clean measurement.",
@@ -781,5 +780,14 @@
   "Stress_HistoryExplain": "Compare before and after cleaning, new thermal paste or a new cooler.",
   "Stress_ClearHistory": "Clear history",
   "Stress_ClearHistoryMsg": "Delete every saved stress-test result?",
-  "Stress_Safety": "Safety: worker threads run below normal priority, the load stops at the temperature limit or the first wrong result, and modern CPUs also slow themselves down before any damage. A stress test is harsher than games: high but stable values are not a defect."
+  "Stress_Safety": "Safety: worker threads run below normal priority, the load stops at the temperature limit or the first wrong result, and modern CPUs also slow themselves down before any damage. A stress test is harsher than games: high but stable values are not a defect.",
+  "Stress_SensorBuiltIn": "Sensors: built-in reader (PawnIO {0}) — CPU temperature, power, voltages and every fan are read live.",
+  "Stress_ExplainPawnIo": "The CPU temperature and fan speeds sit behind the CPU's registers and the motherboard's monitoring chip, which only a kernel driver can read. Windows Ultimate reads them with PawnIO, a signed driver that only runs small audited modules (unlike the old WinRing0 driver that Windows Defender flags). Install it yourself from its official site (choose the official, signed edition), then press Check again.",
+  "Stress_ExplainAdmin": "PawnIO is installed. Reading the sensors needs administrator rights: restart Windows Ultimate as administrator to see the temperature, power and every fan.",
+  "Stress_ExplainFailed": "The built-in sensors could not be opened: {0}. The test still measures clock speed, throttling and stability.",
+  "Stress_GetPawnIo": "Get PawnIO (official site)",
+  "Stress_RestartAdmin": "Restart as administrator",
+  "Stress_AllSensors": "All sensors",
+  "Stress_AllSensorsExplain": "Live values from the CPU and the motherboard, refreshed every 2 seconds. Fan headers that never reported a speed are hidden.",
+  "Stress_SensorNeedsAdmin": "Temperature and fans are available in administrator mode"
 }

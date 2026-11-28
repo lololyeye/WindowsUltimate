@@ -174,7 +174,7 @@ public sealed class DashboardViewModel : PageViewModel
         GpuPercent = s.GpuPercent;
         RamPercent = s.RamPercent;
         RamUsedText = $"{Format.Bytes(s.RamUsedBytes)} / {Format.Bytes(s.RamTotalBytes)}";
-        CpuTemp = s.CpuTempC is { } ct ? $"{ct:0}°C ACPI" : "";
+        CpuTemp = s.CpuTempC is { } ct ? $"{ct:0}°C" : "";
         GpuTemp = s.GpuTempC is { } gt ? $"{gt:0}°C" : "";
         VramText = s.VramUsedBytes is { } v ? $"VRAM {Format.Bytes(v)}{(s.VramTotalBytes is { } vt ? " / " + Format.Bytes(vt) : "")}" : "";
         OnPropertiesChanged(nameof(CpuPercent), nameof(GpuPercent), nameof(RamPercent), nameof(RamUsedText), nameof(CpuTemp), nameof(GpuTemp), nameof(VramText),

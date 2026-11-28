@@ -7,7 +7,7 @@ public sealed record FanReading(string Name, double Rpm);
 /// <summary>One reading of the thermal sensors Windows Ultimate can access without installing a driver.</summary>
 public sealed record SensorReading(double? CpuTempC, double? CpuPowerW, IReadOnlyList<FanReading> Fans);
 
-public enum SensorSource { None, AcpiThermalZone, LibreHardwareMonitor, OpenHardwareMonitor }
+public enum SensorSource { None, AcpiThermalZone, LibreHardwareMonitor, OpenHardwareMonitor, BuiltIn }
 
 /// <summary>
 /// CPU temperature, package power and fan speeds. Windows has no driver-free API for these on most desktops: the
@@ -36,6 +36,12 @@ public sealed class ThermalSensors : IDisposable
 
     private SensorSource Detect()
     {
+        // Built-in reader first (PawnIO + administrator); it must have been started with HardwareSensors.StartAsync.
+        if (HardwareSensors.Ready is { } hw && hw.Read().CpuTempC is not null)
+        {
+            HasFans = hw.Read().Fans.Count > 0;
+            return SensorSource.BuiltIn;
+        }
         foreach (var s in new[] { SensorSource.LibreHardwareMonitor, SensorSource.OpenHardwareMonitor })
         {
             var rows = Wmi.TryQuery("SELECT SensorType, Identifier FROM Sensor", Scope(s), TimeSpan.FromSeconds(3));
@@ -52,6 +58,12 @@ public sealed class ThermalSensors : IDisposable
 
     public SensorReading Read()
     {
+        if (Source == SensorSource.BuiltIn && HardwareSensors.Ready is { } hw)
+        {
+            var r = hw.Read();
+            HasFans = r.Fans.Count > 0;
+            return r;
+        }
         if (Source is SensorSource.LibreHardwareMonitor or SensorSource.OpenHardwareMonitor)
         {
             var rows = Wmi.TryQuery("SELECT Name, SensorType, Identifier, Value FROM Sensor", Scope(Source), TimeSpan.FromSeconds(2));

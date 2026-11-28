@@ -70,7 +70,11 @@ public static class AppServices
         {
             if (t.IsCompletedSuccessfully) Monitor.VramTotalBytes = t.Result.PrimaryGpu?.VramBytes ?? 0;
         }, TaskScheduler.Default);
+        // Built-in temperature/fan sensors: opens only when PawnIO is installed and the app runs as administrator.
+        SensorsTask = Core.Benchmark.HardwareSensors.StartAsync();
     }
+
+    public static Task SensorsTask { get; private set; } = Task.CompletedTask;
 
     public static async Task<ScanReport> RunScanAsync(bool full, IProgress<string>? progress = null)
     {
@@ -88,6 +92,7 @@ public static class AppServices
     public static void Shutdown()
     {
         Monitor.Dispose();
+        Core.Benchmark.HardwareSensors.Shutdown();
     }
 }
 
