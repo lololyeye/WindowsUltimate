@@ -6,7 +6,7 @@ Windows Ultimate changes Windows settings and its installer runs with administra
 
 ## Supported versions
 
-Only the **latest release** published on [GitHub Releases](https://github.com/lololyeye/WindowsUltimate/releases/latest) receives security fixes. If you use an older version, update first (the app offers updates at startup, or use *Settings → Check now*).
+Only the **latest release** published on [GitHub Releases](https://github.com/zero1fi/WindowsUltimate/releases/latest) receives security fixes. If you use an older version, update first (the app offers updates at startup, or use *Settings → Check now*).
 
 ## How to report a vulnerability
 
@@ -52,7 +52,7 @@ Windows Ultimate modifie des réglages de Windows et son installateur s'exécute
 
 ## Versions prises en charge
 
-Seule la **dernière version** publiée sur [GitHub Releases](https://github.com/lololyeye/WindowsUltimate/releases/latest) reçoit des correctifs de sécurité. Si vous utilisez une version plus ancienne, mettez-la d'abord à jour.
+Seule la **dernière version** publiée sur [GitHub Releases](https://github.com/zero1fi/WindowsUltimate/releases/latest) reçoit des correctifs de sécurité. Si vous utilisez une version plus ancienne, mettez-la d'abord à jour.
 
 ## Signaler une vulnérabilité
 

@@ -1,6 +1,6 @@
 # Windows Ultimate website
 
-The official website, published at <https://lololyeye.github.io/WindowsUltimate/>. A static [Astro](https://astro.build) site in English (`/`) and French (`/fr/`), with no tracking, no cookies and no backend.
+The official website, published at <https://zero1fi.github.io/WindowsUltimate/>. A static [Astro](https://astro.build) site in English (`/`) and French (`/fr/`), with no tracking, no cookies and no backend.
 
 ## Commands
 

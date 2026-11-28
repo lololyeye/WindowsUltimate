@@ -6,12 +6,12 @@
 
 **Find out what is really slowing your PC down, and fix it without breaking Windows.**
 
-[![Latest release](https://img.shields.io/github/v/release/lololyeye/WindowsUltimate?style=flat-square&color=3d8bff&label=download)](https://github.com/lololyeye/WindowsUltimate/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/lololyeye/WindowsUltimate/total?style=flat-square&color=3d8bff)](https://github.com/lololyeye/WindowsUltimate/releases)
+[![Latest release](https://img.shields.io/github/v/release/zero1fi/WindowsUltimate?style=flat-square&color=3d8bff&label=download)](https://github.com/zero1fi/WindowsUltimate/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/zero1fi/WindowsUltimate/total?style=flat-square&color=3d8bff)](https://github.com/zero1fi/WindowsUltimate/releases)
 [![Windows 11](https://img.shields.io/badge/Windows-11%20(64--bit)-0a0f1a?style=flat-square&logo=windows)](#-requirements)
 [![.NET 10](https://img.shields.io/badge/.NET-10-0a0f1a?style=flat-square&logo=dotnet)](#%EF%B8%8F-for-developers)
 
-[**⬇ Download for Windows**](https://github.com/lololyeye/WindowsUltimate/releases/latest) · [Website](https://lololyeye.github.io/WindowsUltimate/)
+[**⬇ Download for Windows**](https://github.com/zero1fi/WindowsUltimate/releases/latest) · [Website](https://zero1fi.github.io/WindowsUltimate/)
 
 <br />
 
@@ -52,13 +52,13 @@ Windows Ultimate is a free Windows 11 app that **scans your PC, explains what is
   </tr>
 </table>
 
-All screenshots are real captures of the app. The [website](https://lololyeye.github.io/WindowsUltimate/) also walks through a sample optimization session, step by step.
+All screenshots are real captures of the app. The [website](https://zero1fi.github.io/WindowsUltimate/) also walks through a sample optimization session, step by step.
 
 <br />
 
 ## 🚀 Get started in 3 steps
 
-1. **Download** `WindowsUltimate-<version>-setup.exe` from the [latest release](https://github.com/lololyeye/WindowsUltimate/releases/latest) and run it.
+1. **Download** `WindowsUltimate-<version>-setup.exe` from the [latest release](https://github.com/zero1fi/WindowsUltimate/releases/latest) and run it.
    The installer asks for admin rights once to install. The app itself then runs as a standard user.
 2. **Open Windows Ultimate** and click **Quick Scan** on the dashboard (or **Full Analysis** for event logs, drivers and disk health).
 3. **Read what it found**, pick the recommendations you want, review them, and apply. Everything lands in **History & undo**.
@@ -171,7 +171,7 @@ Run **History & undo → Undo all** first, then uninstall from Windows Settings.
 <details>
 <summary><b>Something else went wrong</b></summary>
 
-[Open an issue](https://github.com/lololyeye/WindowsUltimate/issues) with what you did, what you expected and your Windows version. Issues are public: don't attach your History export or logs there, since they can contain file paths with your Windows user name. For a security problem, write to contact@aoze.fr instead (see [SECURITY.md](SECURITY.md)).
+[Open an issue](https://github.com/zero1fi/WindowsUltimate/issues) with what you did, what you expected and your Windows version. Issues are public: don't attach your History export or logs there, since they can contain file paths with your Windows user name. For a security problem, write to contact@aoze.fr instead (see [SECURITY.md](SECURITY.md)).
 </details>
 
 <br />
@@ -228,7 +228,7 @@ Diagnostics/SystemAnalyzer.cs        scan and health score
 | `src/WindowsUltimate.App/` | WPF shell, design system (`Theme/Tokens.xaml`, `Theme/Controls.xaml`), view models, views, EN/FR strings |
 | `tests/WindowsUltimate.Tests/` | engine, journal and rollback tests (sandboxed in `HKCU`), catalog safety tests |
 | `installer/` | Inno Setup script |
-| `website/` | the [website](https://lololyeye.github.io/WindowsUltimate/) (Astro) |
+| `website/` | the [website](https://zero1fi.github.io/WindowsUltimate/) (Astro) |
 
 **Design system.** `Theme/Tokens.xaml` defines the materials, light, shadows, typography and motion (180–300 ms ease-out), and `Controls/Fx.cs` adds hover, entrances and loading skeletons. On Windows 11 22H2+ with transparency on, the window uses the native acrylic backdrop; otherwise it falls back to an opaque background. Nothing animates continuously, and live sampling pauses while the window is minimized.
 </details>
@@ -257,9 +257,9 @@ Their licences are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 ## 📜 Licence, privacy and security
 
 - **Licence.** Windows Ultimate is free to use, and its source code is public so anyone can check what it does, but it is not open source: redistributing it or a modified version is not allowed. See [LICENSE.md](LICENSE.md).
-- **Privacy.** No account, no telemetry, no analytics. The [privacy policy](https://lololyeye.github.io/WindowsUltimate/privacy/) lists every network connection the app and the website make.
+- **Privacy.** No account, no telemetry, no analytics. The [privacy policy](https://zero1fi.github.io/WindowsUltimate/privacy/) lists every network connection the app and the website make.
 - **Security.** Found a vulnerability? Please don't open a public issue: see [SECURITY.md](SECURITY.md).
-- **Publisher.** zero, an individual developer, on a non-commercial basis ([legal notice](https://lololyeye.github.io/WindowsUltimate/legal/)). Contact: contact@aoze.fr.
+- **Publisher.** zero, an individual developer, on a non-commercial basis ([legal notice](https://zero1fi.github.io/WindowsUltimate/legal/)). Contact: contact@aoze.fr.
 
 Windows is a trademark of Microsoft Corporation. Windows Ultimate is an independent project, not affiliated with or endorsed by Microsoft.
 
@@ -278,9 +278,9 @@ Windows is a trademark of Microsoft Corporation. Windows Ultimate is an independ
 - **7 sections** : vue d'ensemble, optimisation Windows (optimisations, démarrage, services, confidentialité, réactivité, applications préinstallées), optimisation réseau (test de débit, latence, DNS, recommandations), centre de sécurité (Microsoft Defender et vérification des indices), nettoyage, jeu, diagnostic système. Plus l'historique et les paramètres, avec un mode simple et un mode avancé.
 - **Le centre de sécurité n'est pas un antivirus** : Defender rend les verdicts, un fichier non signé n'est pas déclaré malveillant, et rien n'est mis en quarantaine ni désactivé sans confirmation.
 
-**Installation** : téléchargez `WindowsUltimate-<version>-setup.exe` depuis la [dernière version](https://github.com/lololyeye/WindowsUltimate/releases/latest) et lancez-le (droits admin demandés une fois pour l'installation). Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur **Informations complémentaires** puis **Exécuter quand même** (l'installateur n'est pas encore signé). L'application est entièrement en français, et le [site](https://lololyeye.github.io/WindowsUltimate/fr/) aussi.
+**Installation** : téléchargez `WindowsUltimate-<version>-setup.exe` depuis la [dernière version](https://github.com/zero1fi/WindowsUltimate/releases/latest) et lancez-le (droits admin demandés une fois pour l'installation). Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur **Informations complémentaires** puis **Exécuter quand même** (l'installateur n'est pas encore signé). L'application est entièrement en français, et le [site](https://zero1fi.github.io/WindowsUltimate/fr/) aussi.
 
-**Licence et contact** : gratuit, code source public, mais pas open source (voir [LICENSE.md](LICENSE.md), en français et en anglais). Faille de sécurité : écrivez à contact@aoze.fr plutôt que d'ouvrir une issue publique ([SECURITY.md](SECURITY.md)). [Mentions légales](https://lololyeye.github.io/WindowsUltimate/fr/legal/) et [politique de confidentialité](https://lololyeye.github.io/WindowsUltimate/fr/privacy/).
+**Licence et contact** : gratuit, code source public, mais pas open source (voir [LICENSE.md](LICENSE.md), en français et en anglais). Faille de sécurité : écrivez à contact@aoze.fr plutôt que d'ouvrir une issue publique ([SECURITY.md](SECURITY.md)). [Mentions légales](https://zero1fi.github.io/WindowsUltimate/fr/legal/) et [politique de confidentialité](https://zero1fi.github.io/WindowsUltimate/fr/privacy/).
 
 </details>
 
@@ -288,6 +288,6 @@ Windows is a trademark of Microsoft Corporation. Windows Ultimate is an independ
 
 <div align="center">
 
-<sub>Made by zero. Also by me: <a href="https://github.com/lololyeye/aoze">Aoze</a>, to make your images, GIFs and clips look better.</sub>
+<sub>Made by zero. Also by me: <a href="https://github.com/zero1fi/aoze">Aoze</a>, to make your images, GIFs and clips look better.</sub>
 
 </div>

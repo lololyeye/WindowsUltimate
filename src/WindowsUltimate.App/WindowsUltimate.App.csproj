@@ -15,7 +15,7 @@
     <Company>Windows Ultimate</Company>
     <TieredPGO>true</TieredPGO>
     <!-- GitHub "owner/repo" whose Releases the in-app updater checks. CI overrides it with the actual repository. -->
-    <UpdateRepository Condition="'$(UpdateRepository)' == ''">lololyeye/WindowsUltimate</UpdateRepository>
+    <UpdateRepository Condition="'$(UpdateRepository)' == ''">zero1fi/WindowsUltimate</UpdateRepository>
   </PropertyGroup>
 
   <ItemGroup>

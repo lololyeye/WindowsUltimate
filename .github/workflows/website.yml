@@ -42,7 +42,7 @@ jobs:
         run: npm run build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SITE_URL: ${{ vars.SITE_URL || 'https://lololyeye.github.io' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://zero1fi.github.io' }}
           BASE_PATH: ${{ vars.BASE_PATH || '/WindowsUltimate' }}
 
       - name: Custom domain

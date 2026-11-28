@@ -16,7 +16,7 @@ You may, free of charge and without registering:
 
 - download, install and use Windows Ultimate on any computer you own or are allowed to manage, for personal or professional use;
 - read the source code in this repository, and build it on your own computer to check how it works or to audit its security;
-- share a link to the [official website](https://lololyeye.github.io/WindowsUltimate/) or to the [GitHub releases](https://github.com/lololyeye/WindowsUltimate/releases).
+- share a link to the [official website](https://zero1fi.github.io/WindowsUltimate/) or to the [GitHub releases](https://github.com/zero1fi/WindowsUltimate/releases).
 
 ## 3. What you may not do
 
@@ -96,7 +96,7 @@ Vous pouvez, gratuitement et sans inscription :
 
 - télécharger, installer et utiliser Windows Ultimate sur tout ordinateur qui vous appartient ou que vous êtes autorisé à gérer, pour un usage personnel ou professionnel ;
 - lire le code source de ce dépôt, et le compiler sur votre propre ordinateur pour vérifier son fonctionnement ou auditer sa sécurité ;
-- partager un lien vers le [site officiel](https://lololyeye.github.io/WindowsUltimate/fr/) ou vers les [versions publiées sur GitHub](https://github.com/lololyeye/WindowsUltimate/releases).
+- partager un lien vers le [site officiel](https://zero1fi.github.io/WindowsUltimate/fr/) ou vers les [versions publiées sur GitHub](https://github.com/zero1fi/WindowsUltimate/releases).
 
 ## 3. Ce que vous ne pouvez pas faire
 

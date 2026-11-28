@@ -17,8 +17,8 @@ AppId={{6E3C2B7A-4F1D-4C55-9B8E-2A7D1F0C9E41}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppPublisher=zero
-AppPublisherURL=https://lololyeye.github.io/WindowsUltimate/
-AppSupportURL=https://github.com/lololyeye/WindowsUltimate/issues
+AppPublisherURL=https://zero1fi.github.io/WindowsUltimate/
+AppSupportURL=https://github.com/zero1fi/WindowsUltimate/issues
 AppCopyright=Copyright (C) 2026 zero
 ; Licence page of the wizard: LICENSE.md (English and French), copied to license.txt with a UTF-8 BOM
 ; by the release workflow so Inno Setup reads its accents correctly.
