@@ -1,0 +1,250 @@
+<UserControl x:Class="WindowsUltimate.App.Views.StressView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:WindowsUltimate.App.Localization"
+             xmlns:ui="clr-namespace:WindowsUltimate.App.Controls">
+    <ScrollViewer Style="{StaticResource PageScroll}">
+        <StackPanel>
+            <!-- ── Hero: gauge + controls ── -->
+            <Border Style="{StaticResource GlassCard}" Padding="24,20,24,20">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="260" />
+                        <ColumnDefinition Width="28" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Width="240" Height="240" VerticalAlignment="Center">
+                        <ui:RingGauge Value="{Binding Gauge}" Maximum="{Binding GaugeMax}" Thickness="14" ShowTicks="True"
+                                      Brush="{Binding GaugeSeverity, Converter={StaticResource SevBrush}}" />
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,6">
+                            <TextBlock HorizontalAlignment="Center">
+                                <Run Text="{Binding GaugeText, Mode=OneWay}" FontFamily="{StaticResource F.Display}" FontSize="56" FontWeight="SemiBold" Foreground="{StaticResource B.TitleText}" /><Run Text=" " /><Run Text="{Binding GaugeUnit, Mode=OneWay}" FontSize="18" Foreground="{StaticResource B.TextTertiary}" />
+                            </TextBlock>
+                            <TextBlock Text="{Binding GaugeLabel}" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center"
+                                       Foreground="{Binding GaugeSeverity, Converter={StaticResource SevBrush}}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                        <TextBlock Text="{l:T Stress_Title}" Style="{StaticResource Text.Title}" />
+                        <TextBlock Text="{l:T Stress_Explain}" Style="{StaticResource Text.Secondary}" TextWrapping="Wrap" Margin="0,6,0,16" />
+
+                        <TextBlock Text="{l:T Stress_Duration}" Style="{StaticResource Text.Caption}" Margin="0,0,0,6" />
+                        <WrapPanel IsEnabled="{Binding IsIdle}">
+                            <RadioButton Style="{StaticResource ChipRadio}" GroupName="stressdur" Content="1 min" IsChecked="{Binding DurationKey, Converter={StaticResource Eq}, ConverterParameter=1}" />
+                            <RadioButton Style="{StaticResource ChipRadio}" GroupName="stressdur" Content="5 min" IsChecked="{Binding DurationKey, Converter={StaticResource Eq}, ConverterParameter=5}" />
+                            <RadioButton Style="{StaticResource ChipRadio}" GroupName="stressdur" Content="10 min" IsChecked="{Binding DurationKey, Converter={StaticResource Eq}, ConverterParameter=10}" />
+                            <RadioButton Style="{StaticResource ChipRadio}" GroupName="stressdur" Content="20 min" IsChecked="{Binding DurationKey, Converter={StaticResource Eq}, ConverterParameter=20}" />
+                        </WrapPanel>
+
+                        <TextBlock Text="{l:T Stress_Limit}" Style="{StaticResource Text.Caption}" Margin="0,12,0,6" />
+                        <WrapPanel IsEnabled="{Binding IsIdle}">
+                            <RadioButton Style="{StaticResource ChipRadio}" GroupName="stresslim" Content="85 °C" IsChecked="{Binding LimitKey, Converter={StaticResource Eq}, ConverterParameter=85}" />
+                            <RadioButton Style="{StaticResource ChipRadio}" GroupName="stresslim" Content="90 °C" IsChecked="{Binding LimitKey, Converter={StaticResource Eq}, ConverterParameter=90}" />
+                            <RadioButton Style="{StaticResource ChipRadio}" GroupName="stresslim" Content="95 °C" IsChecked="{Binding LimitKey, Converter={StaticResource Eq}, ConverterParameter=95}" />
+                        </WrapPanel>
+
+                        <TextBlock Text="{Binding PlanText}" Style="{StaticResource Text.Caption}" FontWeight="Normal" TextWrapping="Wrap" Margin="0,12,0,0" />
+
+                        <DockPanel Margin="0,16,0,0">
+                            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                                <Button Content="{l:T Stress_Start}" Command="{Binding StartCommand}" Style="{StaticResource Btn.Primary}" Padding="22,10"
+                                        Visibility="{Binding IsIdle, Converter={StaticResource Vis}}" />
+                                <Button Content="{l:T Stress_Stop}" Command="{Binding StopCommand}" Style="{StaticResource Btn.Danger}" Padding="22,10"
+                                        Visibility="{Binding IsRunning, Converter={StaticResource Vis}}" />
+                            </StackPanel>
+                            <StackPanel VerticalAlignment="Center" Margin="16,0,0,0">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding TimeText}" Style="{StaticResource Text.Mono}" FontSize="12" />
+                                    <TextBlock Text="{Binding PhaseText}" Style="{StaticResource Text.Body}" FontWeight="SemiBold" />
+                                </DockPanel>
+                                <ProgressBar Value="{Binding Progress, Mode=OneWay}" Maximum="100" Height="4" Margin="0,8,0,0" />
+                            </StackPanel>
+                        </DockPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ── Sensor availability ── -->
+            <Border Style="{StaticResource Card}" Margin="0,16,0,0" Background="{StaticResource B.InfoSoft}" Visibility="{Binding NoTemperature, Converter={StaticResource Vis}}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Left" Style="{StaticResource Icon}" Text="&#xE946;" FontSize="18" Foreground="{StaticResource B.Info}" Margin="0,2,14,0" VerticalAlignment="Top" />
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0">
+                        <Button Content="{l:T Stress_GetLhm}" Command="{Binding OpenLhmCommand}" Padding="14,8" />
+                        <Button Content="{l:T Stress_Recheck}" Command="{Binding RecheckCommand}" Style="{StaticResource Btn.Ghost}" Padding="14,8" Margin="8,0,0,0" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="{Binding SensorStatus}" Style="{StaticResource Text.Body}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        <TextBlock Text="{l:T Stress_SensorExplain}" Style="{StaticResource Text.Secondary}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+            <TextBlock Text="{Binding SensorStatus}" Style="{StaticResource Text.Caption}" FontWeight="Normal" Margin="4,10,0,0"
+                       Visibility="{Binding HasTemperature, Converter={StaticResource Vis}}" />
+
+            <!-- ── Live tiles ── -->
+            <ItemsControl ItemsSource="{Binding Tiles}" Margin="0,16,0,0">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><UniformGrid Columns="4" /></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}" Margin="0,0,12,0" Padding="18,14">
+                            <StackPanel>
+                                <DockPanel>
+                                    <Ellipse DockPanel.Dock="Left" Width="8" Height="8" Fill="{Binding Severity, Converter={StaticResource SevBrush}}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding Label}" Style="{StaticResource Text.Caption}" TextTrimming="CharacterEllipsis" />
+                                </DockPanel>
+                                <TextBlock Text="{Binding Value}" Style="{StaticResource Text.Metric}" Margin="0,10,0,2" />
+                                <TextBlock Text="{Binding Caption}" Style="{StaticResource Text.Caption}" FontWeight="Normal" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- ── Charts ── -->
+            <Grid Margin="0,16,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock>
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource Text.Section}">
+                                    <Setter Property="Text" Value="{l:T Stress_ChartTemp}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding HasTemperature}" Value="False">
+                                            <Setter Property="Text" Value="{l:T Stress_ChartWork}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <ui:SparkChart Values="{Binding TempSeries}" Maximum="105" Capacity="{Binding ChartCapacity}" Stroke="{StaticResource B.Warning}" ShowGrid="True" Height="140" Margin="0,10,0,0"
+                                       Visibility="{Binding HasTemperature, Converter={StaticResource Vis}}" />
+                        <ui:SparkChart Values="{Binding WorkSeries}" AutoScale="True" Capacity="{Binding WorkCapacity}" Stroke="{StaticResource B.Info}" ShowGrid="True" Height="140" Margin="0,10,0,0"
+                                       Visibility="{Binding HasTemperature, Converter={StaticResource NotVis}}" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{l:T Stress_ChartFreq}" Style="{StaticResource Text.Section}" />
+                        <ui:SparkChart Values="{Binding FreqSeries}" Maximum="{Binding FreqMax}" Capacity="{Binding ChartCapacity}" Stroke="{StaticResource B.Accent}" ShowGrid="True" Height="140" Margin="0,10,0,0" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ── Fans ── -->
+            <Border Style="{StaticResource Card}" Margin="0,16,0,0" Visibility="{Binding Fans.Count, Converter={StaticResource Vis}}">
+                <StackPanel>
+                    <TextBlock Text="{l:T Stress_Fans}" Style="{StaticResource Text.Section}" Margin="0,0,0,10" />
+                    <ItemsControl ItemsSource="{Binding Fans}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><UniformGrid Columns="4" /></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Well}" Margin="0,0,10,10">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource Text.Caption}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding Rpm}" Style="{StaticResource Text.Metric}" FontSize="22" Margin="0,6,0,0" />
+                                        <TextBlock Text="{Binding Peak}" Style="{StaticResource Text.Caption}" FontWeight="Normal" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- ── Result ── -->
+            <Border Style="{StaticResource GlassCard}" Margin="0,16,0,0" Padding="24,20" Visibility="{Binding HasResult, Converter={StaticResource Vis}}">
+                <StackPanel>
+                    <DockPanel>
+                        <Border DockPanel.Dock="Left" Width="52" Height="52" CornerRadius="16" Background="{Binding GradeSeverity, Converter={StaticResource SevSoft}}" Margin="0,0,16,0">
+                            <TextBlock Style="{StaticResource Icon}" Text="{Binding GradeGlyph}" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       Foreground="{Binding GradeSeverity, Converter={StaticResource SevBrush}}" />
+                        </Border>
+                        <Border DockPanel.Dock="Right" Style="{StaticResource Badge}" Background="{Binding GradeSeverity, Converter={StaticResource SevSoft}}" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding GradeText}" Style="{StaticResource BadgeText}" Foreground="{Binding GradeSeverity, Converter={StaticResource SevBrush}}" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Headline}" Style="{StaticResource Text.Title}" />
+                            <TextBlock Text="{Binding Summary}" Style="{StaticResource Text.Secondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </DockPanel>
+
+                    <ItemsControl ItemsSource="{Binding Stats}" Margin="0,18,0,0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><UniformGrid Columns="3" /></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Well}" Margin="0,0,10,10">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Label}" Style="{StaticResource Text.Caption}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding Value}" Style="{StaticResource Text.Mono}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock Text="{l:T Stress_Advice}" Style="{StaticResource Text.Section}" Margin="0,10,0,8" />
+                    <ItemsControl ItemsSource="{Binding Advice}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="0,12" BorderBrush="{StaticResource B.Border}" BorderThickness="0,1,0,0">
+                                    <DockPanel>
+                                        <Border DockPanel.Dock="Left" Width="32" Height="32" CornerRadius="10" Background="{Binding Severity, Converter={StaticResource SevSoft}}" Margin="0,0,14,0" VerticalAlignment="Top">
+                                            <TextBlock Style="{StaticResource Icon}" Text="{Binding Glyph}" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Foreground="{Binding Severity, Converter={StaticResource SevBrush}}" />
+                                        </Border>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}" Style="{StaticResource Text.Body}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding Detail}" Style="{StaticResource Text.Secondary}" FontSize="12.5" TextWrapping="Wrap" Margin="0,3,0,0" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- ── History ── -->
+            <Border Style="{StaticResource Card}" Margin="0,16,0,0" Visibility="{Binding History.Count, Converter={StaticResource Vis}}">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,8">
+                        <Button DockPanel.Dock="Right" Content="{l:T Stress_ClearHistory}" Command="{Binding ClearHistoryCommand}" Style="{StaticResource Btn.Link}" />
+                        <TextBlock Text="{l:T Stress_History}" Style="{StaticResource Text.Section}" />
+                    </DockPanel>
+                    <TextBlock Text="{l:T Stress_HistoryExplain}" Style="{StaticResource Text.Caption}" FontWeight="Normal" TextWrapping="Wrap" Margin="0,0,0,8" />
+                    <ItemsControl ItemsSource="{Binding History}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="0,8" BorderBrush="{StaticResource B.Border}" BorderThickness="0,1,0,0">
+                                    <DockPanel>
+                                        <Border DockPanel.Dock="Right" Style="{StaticResource Badge}" Background="{Binding Severity, Converter={StaticResource SevSoft}}">
+                                            <TextBlock Text="{Binding Grade}" Style="{StaticResource BadgeText}" Foreground="{Binding Severity, Converter={StaticResource SevBrush}}" />
+                                        </Border>
+                                        <TextBlock Style="{StaticResource Text.Body}" VerticalAlignment="Center">
+                                            <Run Text="{Binding When, Mode=OneWay}" FontWeight="SemiBold" /><Run Text="   " /><Run Text="{Binding Details, Mode=OneWay}" Foreground="{StaticResource B.TextSecondary}" />
+                                        </TextBlock>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="{l:T Stress_Safety}" Style="{StaticResource Text.Caption}" FontWeight="Normal" TextWrapping="Wrap" Margin="4,14,4,0" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

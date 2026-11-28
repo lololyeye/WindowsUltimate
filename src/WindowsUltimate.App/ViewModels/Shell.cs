@@ -125,6 +125,7 @@ public sealed class MainViewModel : ObservableObject
             [
                 new("monitor", () => new MonitorViewModel()),
                 new("benchmark", () => new BenchmarkViewModel()),
+                new("stress", () => new StressViewModel()),
                 new("repair", () => new RepairViewModel()),
                 new("drivers", () => new HardwareViewModel(), Advanced: true),
             ]),

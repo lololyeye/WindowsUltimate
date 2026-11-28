@@ -254,6 +254,7 @@
     <DataTemplate DataType="{x:Type vm:DashboardViewModel}"><v:DashboardView /></DataTemplate>
     <DataTemplate DataType="{x:Type vm:MonitorViewModel}"><v:MonitorView /></DataTemplate>
     <DataTemplate DataType="{x:Type vm:BenchmarkViewModel}"><v:BenchmarkView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:StressViewModel}"><v:StressView /></DataTemplate>
     <DataTemplate DataType="{x:Type vm:GamingViewModel}"><v:GamingView /></DataTemplate>
     <DataTemplate DataType="{x:Type vm:ResponsivenessViewModel}"><v:ResponsivenessView /></DataTemplate>
     <DataTemplate DataType="{x:Type vm:PrivacyViewModel}"><v:PrivacyView /></DataTemplate>
